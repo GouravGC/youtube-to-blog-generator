@@ -1,63 +1,91 @@
 # 🎬 YouTube to Blog Generator
 
-An AI-powered application that transforms YouTube videos into concise, structured technical blog posts using **CrewAI, OpenRouter, and Streamlit**.
+An AI-powered multi-agent application that transforms YouTube videos into concise, structured technical blog posts using **CrewAI, OpenRouter, and Streamlit**.
 
-Paste a YouTube video URL, extract its available transcript, and let two AI agents collaborate to research the content and write a technical blog.
+Submit a YouTube video URL, retrieve its available transcript, and let two specialized AI agents collaborate to research the content and generate a structured technical blog.
 
 ## 🚀 Live Application
 
-**Try it here:** https://youtube-to-blog-generator-latest.onrender.com/
+**Deployed Application:**  
+https://youtube-to-blog-generator-latest.onrender.com/
+
+**Hosting Platform:** Render  
+**Frontend Framework:** Streamlit  
+**Containerization:** Docker  
+**Container Registry:** GitHub Container Registry (GHCR)
 
 ## ✨ Features
 
-- **YouTube Transcript Extraction:** Retrieves available captions directly using `youtube-transcript-api`, without requiring a YouTube API key or local transcription model.
-- **Multi-Agent AI Workflow:** Two specialized CrewAI agents collaborate to generate the blog.
-- **Researcher Agent:** Analyzes the transcript, extracts important concepts, and prepares factual research notes.
-- **Writer Agent:** Converts the research notes into a concise, structured Markdown blog.
-- **OpenRouter Integration:** Uses the OpenRouter model routing endpoint for LLM inference.
-- **Markdown Preview:** Displays the generated blog inside the Streamlit application.
-- **TXT Export:** Download the generated blog as a text file.
-- **Execution Tracing:** Supports LangSmith tracing for observing workflow execution.
-- **Dockerized Deployment:** Runs the Streamlit application as a single container.
-- **CI/CD Automation:** GitHub Actions builds and pushes the Docker image to GitHub Container Registry (GHCR), then triggers deployment on Render.
+- **YouTube Transcript Extraction:** Retrieves available video captions using `youtube-transcript-api`, without requiring a YouTube API key or a local transcription model.
+- **Multi-Agent AI Workflow:** Two specialized CrewAI agents collaborate to generate technical blog content.
+- **Researcher Agent:** Analyzes transcripts, extracts key concepts, and prepares structured research notes.
+- **Writer Agent:** Converts research notes into concise, well-structured Markdown blogs.
+- **OpenRouter Integration:** Uses OpenRouter for LLM access and model inference.
+- **Markdown Preview:** Displays generated blog content within the Streamlit interface.
+- **TXT Export:** Allows users to download generated blog content as a text file.
+- **Execution Tracing:** Supports LangSmith tracing for observing agent and workflow execution.
+- **Dockerized Deployment:** Packages the application into a Docker container for consistent deployment.
+- **Automated CI/CD:** GitHub Actions builds and pushes Docker images to GHCR and triggers deployment on Render.
 
-## 🏗️ Architecture
+## 🏗️ System Architecture
 
 ```text
-                 User
+                         User
+                           |
+                           v
+                  Streamlit Frontend
+                           |
+                           v
+                  YouTube URL Validation
+                           |
+                           v
+                   Transcript Extraction
+                    (YouTube Captions)
+                           |
+                           v
+                     CrewAI Workflow
+                           |
+                  +--------+--------+
+                  |                 |
+                  v                 |
+             Researcher Agent      |
+                  |                 |
+                  v                 |
+              Research Notes        |
+                  |                 |
+                  v                 |
+               Writer Agent         |
+                  |                 |
+                  v                 |
+              Generated Blog <------+
                   |
                   v
-          Streamlit Frontend
+             Markdown Preview
                   |
                   v
-          YouTube URL Validation
-                  |
-                  v
-         Transcript Extraction
-          (YouTube Captions)
-                  |
-                  v
-            CrewAI Workflow
-                  |
-          +-------+-------+
-          |               |
-          v               |
-     Researcher Agent     |
-          |               |
-          v               |
-     Research Notes       |
-          |               |
-          v               |
-       Writer Agent       |
-          |               |
-          v               |
-      Generated Blog <----+
-          |
-          v
-    Markdown Preview
-          |
-          v
-      TXT Download
+               TXT Download
+
+
+             Deployment Architecture
+
+                  GitHub Repository
+                           |
+                           v
+                  GitHub Actions
+                           |
+                           v
+                    Docker Build
+                           |
+                           v
+                   GitHub Container
+                      Registry
+                       (GHCR)
+                           |
+                           v
+                   Render Deployment
+                           |
+                           v
+                  Live Application
 ```
 
 ## 🤖 AI Agents
@@ -67,22 +95,22 @@ Paste a YouTube video URL, extract its available transcript, and let two AI agen
 | YouTube Video Researcher | Extracts key concepts, explanations, examples, and technical details from the transcript. |
 | Professional Technical Blog Writer | Converts research findings into a concise, structured technical blog. |
 
-The agents operate sequentially: the researcher prepares notes first, and the writer uses those notes as its factual source.
+The agents operate sequentially. The researcher prepares structured notes first, and the writer uses those notes as the factual source for blog generation.
 
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Language | Python 3.11 |
+| Programming Language | Python 3.11 |
 | Agent Framework | CrewAI |
 | LLM Gateway | OpenRouter |
-| Frontend | Streamlit |
+| Frontend Framework | Streamlit |
 | Transcript Extraction | youtube-transcript-api |
 | Observability | LangSmith |
 | Containerization | Docker |
 | CI/CD | GitHub Actions |
-| Container Registry | GitHub Container Registry |
-| Deployment | Render |
+| Container Registry | GitHub Container Registry (GHCR) |
+| Cloud Deployment | Render |
 
 ## 📁 Project Structure
 
@@ -164,13 +192,15 @@ http://localhost:8501
 
 ## 🐳 Docker
 
-Build the image:
+The application is containerized using Docker.
+
+### Build the Docker image
 
 ```bash
 docker build -t youtube-to-blog-generator .
 ```
 
-Run the container:
+### Run the container
 
 ```bash
 docker run --env-file .env -p 8501:8501 youtube-to-blog-generator
@@ -184,37 +214,40 @@ http://localhost:8501
 
 ## 🔄 CI/CD Pipeline
 
-The project uses GitHub Actions for automated container builds and deployment.
+The project implements an automated CI/CD workflow using **GitHub Actions, Docker, GHCR, and Render**.
 
-The pipeline:
+### Deployment Workflow
 
-1. Triggers on pushes to the `main` branch or manual workflow execution.
-2. Checks out the repository.
-3. Builds the Docker image.
-4. Authenticates with GitHub Container Registry.
-5. Pushes the image to GHCR.
-6. Triggers the Render deployment hook.
+1. A push to the `main` branch or manual workflow execution triggers GitHub Actions.
+2. GitHub Actions checks out the repository.
+3. The workflow builds the Docker image.
+4. GitHub Actions authenticates with GitHub Container Registry.
+5. The Docker image is published to GHCR.
+6. The workflow triggers the Render deployment hook.
+7. Render deploys the updated container image.
 
-Required GitHub repository secret:
+### Required GitHub Repository Secret
 
 ```text
 RENDER_DEPLOY_HOOK_URL
 ```
 
-The Render service must be configured to use the published GHCR image.
+The Render service must be configured to deploy using the published GHCR image.
+
+This pipeline automates container building, image publishing, and application deployment.
 
 ## 🔍 Observability
 
-LangSmith tracing is integrated into the workflow to help inspect:
+LangSmith tracing is integrated to help inspect workflow execution, including:
 
-- YouTube transcript extraction.
-- Researcher execution.
-- Writer execution.
+- Transcript extraction.
+- Researcher agent execution.
+- Writer agent execution.
 - Final workflow output.
 
-LangSmith tracing requires valid LangSmith credentials and enabled tracing configuration.
+LangSmith tracing requires valid credentials and enabled tracing configuration.
 
-CrewAI native tracing is independently configurable through:
+CrewAI native tracing can also be configured independently:
 
 ```env
 CREWAI_TRACING_ENABLED=true
@@ -223,25 +256,28 @@ CREWAI_TRACING_ENABLED=true
 ## ⚠️ Current Limitations
 
 - Transcript extraction depends on captions being available and accessible from the execution environment.
-- Some cloud hosting IP addresses may be restricted by YouTube.
+- Some cloud hosting IP addresses may be restricted by YouTube, which can cause transcript retrieval failures.
 - Very long transcripts are currently limited to the first 60,000 characters supplied to the AI workflow.
 - OpenRouter model availability and rate limits depend on the selected model and provider routing.
 
 ## 🔮 Future Improvements
 
-- Process long transcripts in multiple chunks.
+- Implement chunk-based processing for long transcripts.
 - Aggregate research findings across transcript sections.
-- Add model selection.
+- Introduce configurable LLM model selection.
 - Improve token-count validation and blog refinement.
-- Add additional export formats.
+- Support additional export formats.
 - Expand workflow observability and error handling.
+- Improve transcript retrieval reliability across deployment environments.
 
 ## 👨‍💻 Author
 
 **Gourav Chhatwani**
 
-GitHub: https://github.com/GouravGC
+- GitHub: https://github.com/GouravGC
+- Live Application: https://youtube-to-blog-generator-latest.onrender.com/
 
 ---
 
-Built with Python, CrewAI, OpenRouter, and Streamlit.
+Built with Python, CrewAI, OpenRouter, and Streamlit.  
+Containerized with Docker and deployed on Render through an automated GitHub Actions CI/CD pipeline.
