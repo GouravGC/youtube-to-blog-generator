@@ -1,30 +1,36 @@
 # 🎬 YouTube to Blog Generator
 
-An AI-powered multi-agent application that transforms YouTube videos into concise, structured technical blog posts using **CrewAI, OpenRouter, and Streamlit**.
+An AI-powered multi-agent application that transforms YouTube videos into concise, structured technical blog posts using **CrewAI, OpenRouter, and Python**.
 
 Submit a YouTube video URL, retrieve its available transcript, and let two specialized AI agents collaborate to research the content and generate a structured technical blog.
 
 ## 🚀 Live Application
 
-**Deployed Application:**  
+**Try it here:**  
 https://youtube-to-blog-generator-latest.onrender.com/
 
-**Hosting Platform:** Render  
-**Frontend Framework:** Streamlit  
-**Containerization:** Docker  
-**Container Registry:** GitHub Container Registry (GHCR)
+| Component | Technology |
+|---|---|
+| Application Interface | Basic web interface |
+| Application Logic | Python |
+| Agent Framework | CrewAI |
+| LLM Gateway | OpenRouter |
+| Hosting & Deployment | Render |
+| Containerization | Docker |
+| Container Registry | GitHub Container Registry (GHCR) |
+| CI/CD Automation | GitHub Actions |
 
 ## ✨ Features
 
-- **YouTube Transcript Extraction:** Retrieves available video captions using `youtube-transcript-api`, without requiring a YouTube API key or a local transcription model.
+- **YouTube Transcript Extraction:** Retrieves available video captions using `youtube-transcript-api`, without requiring a YouTube API key or local transcription model.
 - **Multi-Agent AI Workflow:** Two specialized CrewAI agents collaborate to generate technical blog content.
-- **Researcher Agent:** Analyzes transcripts, extracts key concepts, and prepares structured research notes.
-- **Writer Agent:** Converts research notes into concise, well-structured Markdown blogs.
+- **Researcher Agent:** Analyzes transcripts, extracts important concepts, and prepares structured research notes.
+- **Writer Agent:** Converts research notes into concise, structured Markdown blog content.
 - **OpenRouter Integration:** Uses OpenRouter for LLM access and model inference.
-- **Markdown Preview:** Displays generated blog content within the Streamlit interface.
-- **TXT Export:** Allows users to download generated blog content as a text file.
+- **Blog Generation:** Produces structured technical blog content from extracted video transcripts.
+- **TXT Export:** Supports downloading generated blog content as a text file.
 - **Execution Tracing:** Supports LangSmith tracing for observing agent and workflow execution.
-- **Dockerized Deployment:** Packages the application into a Docker container for consistent deployment.
+- **Dockerized Deployment:** Packages the application into a Docker container.
 - **Automated CI/CD:** GitHub Actions builds and pushes Docker images to GHCR and triggers deployment on Render.
 
 ## 🏗️ System Architecture
@@ -33,7 +39,7 @@ https://youtube-to-blog-generator-latest.onrender.com/
                          User
                            |
                            v
-                  Streamlit Frontend
+                  Application Interface
                            |
                            v
                   YouTube URL Validation
@@ -57,16 +63,13 @@ https://youtube-to-blog-generator-latest.onrender.com/
                Writer Agent         |
                   |                 |
                   v                 |
-              Generated Blog <------+
+              Generated Blog
                   |
                   v
-             Markdown Preview
-                  |
-                  v
-               TXT Download
+                TXT Export
 
 
-             Deployment Architecture
+                 CI/CD Architecture
 
                   GitHub Repository
                            |
@@ -77,8 +80,8 @@ https://youtube-to-blog-generator-latest.onrender.com/
                     Docker Build
                            |
                            v
-                   GitHub Container
-                      Registry
+                  GitHub Container
+                     Registry
                        (GHCR)
                            |
                            v
@@ -95,7 +98,7 @@ https://youtube-to-blog-generator-latest.onrender.com/
 | YouTube Video Researcher | Extracts key concepts, explanations, examples, and technical details from the transcript. |
 | Professional Technical Blog Writer | Converts research findings into a concise, structured technical blog. |
 
-The agents operate sequentially. The researcher prepares structured notes first, and the writer uses those notes as the factual source for blog generation.
+The agents operate sequentially. The researcher prepares structured notes first, and the writer uses those notes as its factual source.
 
 ## 🛠️ Technology Stack
 
@@ -104,12 +107,11 @@ The agents operate sequentially. The researcher prepares structured notes first,
 | Programming Language | Python 3.11 |
 | Agent Framework | CrewAI |
 | LLM Gateway | OpenRouter |
-| Frontend Framework | Streamlit |
 | Transcript Extraction | youtube-transcript-api |
 | Observability | LangSmith |
 | Containerization | Docker |
 | CI/CD | GitHub Actions |
-| Container Registry | GitHub Container Registry (GHCR) |
+| Container Registry | GitHub Container Registry |
 | Cloud Deployment | Render |
 
 ## 📁 Project Structure
@@ -180,21 +182,13 @@ Never commit your `.env` file or expose API keys in source code.
 
 ### 5. Run the application
 
-```bash
-streamlit run app.py
-```
-
-Open the local URL displayed by Streamlit, usually:
-
-```text
-http://localhost:8501
-```
+Run the Python application using the actual entry point and startup command configured in the project.
 
 ## 🐳 Docker
 
 The application is containerized using Docker.
 
-### Build the Docker image
+### Build the image
 
 ```bash
 docker build -t youtube-to-blog-generator .
@@ -203,14 +197,10 @@ docker build -t youtube-to-blog-generator .
 ### Run the container
 
 ```bash
-docker run --env-file .env -p 8501:8501 youtube-to-blog-generator
+docker run --env-file .env -p YOUR_PORT:YOUR_PORT youtube-to-blog-generator
 ```
 
-Open:
-
-```text
-http://localhost:8501
-```
+Use the port and startup configuration defined in the Dockerfile and application deployment settings.
 
 ## 🔄 CI/CD Pipeline
 
@@ -232,7 +222,7 @@ The project implements an automated CI/CD workflow using **GitHub Actions, Docke
 RENDER_DEPLOY_HOOK_URL
 ```
 
-The Render service must be configured to deploy using the published GHCR image.
+The Render service must be configured to use the published GHCR image.
 
 This pipeline automates container building, image publishing, and application deployment.
 
@@ -256,7 +246,7 @@ CREWAI_TRACING_ENABLED=true
 ## ⚠️ Current Limitations
 
 - Transcript extraction depends on captions being available and accessible from the execution environment.
-- Some cloud hosting IP addresses may be restricted by YouTube, which can cause transcript retrieval failures.
+- Some cloud hosting IP addresses may be restricted by YouTube, causing transcript retrieval failures.
 - Very long transcripts are currently limited to the first 60,000 characters supplied to the AI workflow.
 - OpenRouter model availability and rate limits depend on the selected model and provider routing.
 
@@ -279,5 +269,5 @@ CREWAI_TRACING_ENABLED=true
 
 ---
 
-Built with Python, CrewAI, OpenRouter, and Streamlit.  
-Containerized with Docker and deployed on Render through an automated GitHub Actions CI/CD pipeline.
+Built with Python, CrewAI, and OpenRouter.  
+Containerized using Docker and deployed on Render through an automated GitHub Actions CI/CD pipeline.
